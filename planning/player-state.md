@@ -41,8 +41,8 @@ stateDiagram-v2
 	[*] --> guest
 	guest --> user: ログイン
 	user --> place_owner: 枠の確保
-	place_owner --> play_owner: ゲームの開始
-	play_owner --> place_owner: ゲームの終了
+	place_owner --> play_owner: ゲームプレイの開始
+	play_owner --> place_owner: ゲームプレイの終了
 	play_owner --> user: 枠権利の失効
 	place_owner --> user: 枠権利の失効
 ```
@@ -98,3 +98,21 @@ sequenceDiagram
 	joined_player ->> joined_player: Playerに降格
 ```
 
+上記の遷移をデフォルトとするが、毎回Play OwnerがViewer -> Playerへの昇格を承認するのは面倒なケースも多い（ニコ生ゲームは実際そんな遷移はしてない）。
+
+この問題を解消するため、Place Ownerがゲームプレイを開始する時、デフォルトの権限を選べるようにしておく。デフォルトの権限がPlayerであるプレイは、ViewerではなくPlayerから始まる。その設定のプレイは、Viewerの存在が無くなるため、以下の状態遷移になる。
+
+```mermaid
+stateDiagram-v2
+	guest: Guest
+	user: User
+	guest_viewer: Guest Viewer
+	player: Player
+	joined_player: Joined Player
+	[*] --> guest
+	guest --> user: ログイン
+	guest --> guest_viewer: プレイページにアクセス
+	user --> player: プレイページにアクセス
+	player --> joined_player: プレイ開始
+	joined_player --> player: プレイ停止または離脱
+```
