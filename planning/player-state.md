@@ -4,7 +4,7 @@
 
 権限|解説|主な権限|備考
 ----|----|----|----
-Guest|非ログインのユーザー|Audienceになれる|
+Guest|非ログインのユーザー|Userになれる|
 User|ログイン済のユーザー|Place OwnerやPlayerになれる|
 Place Owner|その枠のプレイ権限を持っている人|マルチプレイを開始することができる|
 Play Owner|そのマルチプレイを開始した人|あらゆる操作、Viewer等の権限昇格|joinイベント発火はoptional？
@@ -75,7 +75,7 @@ ViewerからUser、Guest ViewerからGuestは割愛（プレイページから�
 
 Joined Playerはニコ生ゲームには存在しない概念なので、当初いらんかもしれない。
 
-Guest ViewerからViewerになるにはページ離脱が必要なので、Guest Audience -> Audienceのパスはない。
+Guest ViewerからViewerになるにはページ離脱が必要なので、Guest Viewer -> Viewerのパスはない。
 
 ## 参加の承認
 
@@ -116,3 +116,14 @@ stateDiagram-v2
 	player --> joined_player: プレイ開始
 	joined_player --> player: プレイ停止または離脱
 ```
+
+## 付録
+
+### Guestに操作権を与えるべきか
+
+難しい問題だが、BAN等の操作を考慮すれば、この権利を与えることは難しいと判断。
+
+Guest Viewerはプレイを見る事はできるが、プレイに干渉したければログインはしてもらう、という建付けとしたい。操作権はお題でお絵描きのように、UGCを生成できる権限がコンテンツによってはどうしても付与されるので、BAN操作ができないのは厳しいと判断。
+
+なお、GuestであってもユーザーIDをブラウザ単位で付与してそこにBAN操作を紐づける事自体はできるが、キャッシュ削除で突破できる容易性を考慮して、不十分と判断。
+
